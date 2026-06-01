@@ -214,7 +214,7 @@ void setup(){
   server.begin();
 
   tft.fillScreen(TFT_BLACK);
-  tft.drawCentreString("READY", 120, 50, 4);
+  printf("READY", 120, 50, 4);
 }
 
 // LOOP
@@ -228,8 +228,7 @@ void loop(){
 
   if(triggerTimerStart){
     triggerTimerStart = false;
-    tft.fillScreen(TFT_BLACK);
-    tft.setTextColor(TFT_WHITE, TFT_BLACK);
+    tft.setTextColor(TFT_WHITE);
     tft.drawCentreString("TIMER:", 120, 15, 4);
     startTijd = millis();
     timerActief = true;
@@ -242,8 +241,8 @@ void loop(){
 
     if(resterend != vorigeWaarde && resterend >= 0){
       vorigeWaarde = resterend;
-      tft.setTextColor(TFT_GREEN, TFT_BLACK);
-      tft.drawCentreString(String(resterend) + "   ", 120, 60, 4);
+      tft.setTextColor(TFT_WHITE);
+      tft.drawCentreString(String(resterend) + "", 130, 75, 4);
     }
 
     if(resterend <= 0){
@@ -252,7 +251,6 @@ void loop(){
       digitalWrite(ledTimer, LOW);
       alarmStartTijd = millis();
       lastBlink = 0;
-      tft.fillScreen(TFT_BLACK);
     }
   }
 
@@ -262,10 +260,8 @@ void loop(){
       digitalWrite(ledAlarm, LOW);
       alleKleurLedsUit();
       bevestigd = false;
-
-      tft.fillScreen(TFT_BLACK);
-      tft.setTextColor(TFT_WHITE, TFT_BLACK);
-      tft.drawCentreString("READY", 120, 50, 4);
+      tft.setTextColor(TFT_WHITE);
+      printf("READY");
       return;
     }
 
@@ -282,11 +278,11 @@ void loop(){
         tft.fillScreen(alarmKleur);
         tft.setTextColor(TFT_WHITE, alarmKleur);
       } else {
-        tft.fillScreen(TFT_BLACK);
         tft.setTextColor(alarmKleur, TFT_BLACK);
       }
 
       tft.drawCentreString(eindTekst, 120, 50, 4);
+
     }
   }
 }
